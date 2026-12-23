@@ -15,7 +15,11 @@ let package = Package(
             exclude: ["AFNetworking.podspec", "AFNetworking.xcworkspace", "CHANGELOG.md", "CONTRIBUTING.md", "Example", "LICENSE", "README.md", "Tests"],
             sources: ["AFNetworking", "UIKit+AFNetworking"],
             publicHeadersPath: "include",
-            cSettings: [.headerSearchPath("include/AFNetworking")]
+            cSettings: [
+                .headerSearchPath("include/AFNetworking"),
+                // A failed assertion must not crash a released app
+                .define("NS_BLOCK_ASSERTIONS", to: "1", .when(configuration: .release))
+            ]
         )
     ]
 )
